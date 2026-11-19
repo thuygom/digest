@@ -1,0 +1,26 @@
+name: Verify standalone installation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Generate isolated fixture credentials
+        run: python3 scripts/setup.py
+      - name: Build and start fresh database
+        run: docker compose up -d --build --wait --wait-timeout 90
+      - name: Test API, database, PDF and Chromium without paid calls
+        run: >-
+          docker compose exec -T
+          -e TEST_DIGEST_DATABASE_URL_FILE=/run/secrets/db_url
+          -e DIGEST_BROWSER_TEST=1
+          app python -m unittest discover -s tests -v
+      - name: Diagnostic service logs
+        if: failure()
+        run: docker compose logs --tail=60 app db
+      - name: Remove disposable test volumes
+        if: always()
+        run: docker compose down -v

@@ -1,0 +1,10 @@
+{
+  "accountId": "00000000-0000-4000-8000-000000000001",
+  "companyId": "00000000-0000-4000-8000-000000000002",
+  "company": {
+    "name": "Example Company",
+    "homepage": "https://example.org/"
+  },
+  "report_year": 2025,
+  "report_quarter": 3
+}

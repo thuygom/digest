@@ -1,0 +1,66 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${DIGEST_PORT:-9104}:9104"
+    environment:
+      DIGEST_HOST: 0.0.0.0
+      DIGEST_PORT: 9104
+      DIGEST_MODEL: ${DIGEST_MODEL:-gpt-6-luna}
+      DIGEST_CRAWLER_URL: ${DIGEST_CRAWLER_URL:-}
+      DIGEST_PUBLIC_BASE_URL: ${DIGEST_PUBLIC_BASE_URL:-}
+      DIGEST_PUBLIC_DIR: /data/public
+      DIGEST_DOCUMENT_DIR: /data/documents
+      DIGEST_EVIDENCE_DIR: /data/evidence
+      DIGEST_SNAPSHOT_DIR: /data/snapshots
+      DIGEST_DART_CACHE: /data/cache/CORPCODE.xml
+      DIGEST_DATABASE_URL_FILE: /run/secrets/db_url
+      DIGEST_API_TOKEN_FILE: /run/secrets/api_token
+      OPENAI_API_KEY_FILE: /run/secrets/openai_key
+      API_K_DART_FILE: /run/secrets/dart_key
+    secrets: [db_url, api_token, openai_key, dart_key]
+    volumes:
+      - reports:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9104/health',timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: digest
+      POSTGRES_USER: digest
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./scripts/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U digest -d digest"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  database:
+  reports:
+secrets:
+  db_password:
+    file: ./.secrets/db_password
+  db_url:
+    file: ./.secrets/db_url
+  api_token:
+    file: ./.secrets/api_token
+  openai_key:
+    file: ./.secrets/openai_key
+  dart_key:
+    file: ./.secrets/dart_key

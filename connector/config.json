@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "connectors": {
+    "website": {
+      "enabled": true,
+      "tier": 1,
+      "module": "legacy",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "",
+      "docs": "digest/sources.py",
+      "options": {
+        "collector": "website"
+      },
+      "paid_upgrade": "",
+      "timeout": 245
+    },
+    "dart": {
+      "enabled": true,
+      "tier": 1,
+      "module": "legacy",
+      "authority": "primary",
+      "credential": "API_K_DART",
+      "paid": false,
+      "disabled_reason": "",
+      "docs": "https://opendart.fss.or.kr/guide/main.do?apiGrpCd=DS003",
+      "options": {
+        "collector": "dart"
+      },
+      "paid_upgrade": "",
+      "timeout": 95
+    },
+    "dart_staff": {
+      "enabled": true,
+      "tier": 1,
+      "module": "dart_staff",
+      "authority": "primary",
+      "credential": "API_K_DART",
+      "paid": false,
+      "disabled_reason": "",
+      "docs": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS002&apiId=2019011",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "fsc_outline": {
+      "enabled": true,
+      "tier": 1,
+      "module": "fsc",
+      "authority": "primary",
+      "credential": "DATA_GO_KR_API_KEY",
+      "paid": false,
+      "disabled_reason": "",
+      "docs": "https://www.data.go.kr/data/15043184/openapi.do",
+      "options": {
+        "operation": "outline"
+      },
+      "paid_upgrade": ""
+    },
+    "fsc_finance": {
+      "enabled": true,
+      "tier": 1,
+      "module": "fsc",
+      "authority": "primary",
+      "credential": "DATA_GO_KR_API_KEY",
+      "paid": false,
+      "disabled_reason": "",
+      "docs": "https://www.data.go.kr/data/15043459/openapi.do",
+      "options": {
+        "operation": "summary"
+      },
+      "paid_upgrade": ""
+    },
+    "fsc_balance": {
+      "enabled": false,
+      "tier": 1,
+      "module": "fsc",
+      "authority": "primary",
+      "credential": "DATA_GO_KR_API_KEY",
+      "paid": false,
+      "disabled_reason": "data.go.kr 활용신청·키 필요",
+      "docs": "https://www.data.go.kr/data/15043459/openapi.do",
+      "options": {
+        "operation": "balance"
+      },
+      "paid_upgrade": ""
+    },
+    "fsc_income": {
+      "enabled": false,
+      "tier": 1,
+      "module": "fsc",
+      "authority": "primary",
+      "credential": "DATA_GO_KR_API_KEY",
+      "paid": false,
+      "disabled_reason": "data.go.kr 활용신청·키 필요",
+      "docs": "https://www.data.go.kr/data/15043459/openapi.do",
+      "options": {
+        "operation": "income"
+      },
+      "paid_upgrade": ""
+    },
+    "nps": {
+      "enabled": true,
+      "tier": 1,
+      "module": "nps",
+      "authority": "primary",
+      "credential": "DATA_GO_KR_API_KEY",
+      "paid": false,
+      "disabled_reason": "",
+      "docs": "https://www.data.go.kr/data/3046071/openapi.do",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "nps_branches": {
+      "enabled": true,
+      "tier": 1,
+      "module": "nps_branches",
+      "authority": "primary",
+      "credential": "DATA_GO_KR_API_KEY",
+      "paid": false,
+      "disabled_reason": "",
+      "docs": "https://www.data.go.kr/data/3046071/openapi.do",
+      "options": {
+        "limit": 5
+      },
+      "paid_upgrade": ""
+    },
+    "nts": {
+      "enabled": true,
+      "tier": 1,
+      "module": "nts",
+      "authority": "primary",
+      "credential": "DATA_GO_KR_API_KEY",
+      "paid": false,
+      "disabled_reason": "",
+      "docs": "https://www.data.go.kr/data/15081808/openapi.do",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "g2b_contracts": {
+      "enabled": false,
+      "tier": 1,
+      "module": "g2b",
+      "authority": "primary",
+      "credential": "DATA_GO_KR_API_KEY",
+      "paid": false,
+      "disabled_reason": "키 및 계약번호 또는 계약기관·기간 필요",
+      "docs": "https://www.data.go.kr/data/15129427/openapi.do",
+      "options": {
+        "business_type": "service"
+      },
+      "paid_upgrade": ""
+    },
+    "kipris": {
+      "enabled": false,
+      "tier": 2,
+      "module": "kipris",
+      "authority": "primary",
+      "credential": "KIPRIS_PLUS_API_KEY",
+      "paid": false,
+      "disabled_reason": "키·상품 신청 필요; 검색 결과는 출원인 동일성 검토 필요",
+      "docs": "https://plus.kipris.or.kr/portal/data/service/List.do?menuNo=200100&subTab=SC001",
+      "options": {},
+      "paid_upgrade": "월 1,000회 초과 시 유료 호출량 확대; 정확도 개선 보장 없음"
+    },
+    "kosis": {
+      "enabled": false,
+      "tier": 1,
+      "module": "kosis",
+      "authority": "primary",
+      "credential": "KSKILL_KOSIS_API_KEY",
+      "paid": false,
+      "disabled_reason": "키 및 통계표·차원 설정 필요",
+      "docs": "https://kosis.kr/openapi/",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "ecos": {
+      "enabled": false,
+      "tier": 1,
+      "module": "ecos",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "기업별 적절한 통계표 선택 후 활성화; 키 없는 경우 sample 10행",
+      "docs": "https://ecos.bok.or.kr/api/",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "sgis": {
+      "enabled": false,
+      "tier": 2,
+      "module": "sgis",
+      "authority": "primary",
+      "credential": "SGIS_CONSUMER_KEY",
+      "paid": false,
+      "disabled_reason": "consumer key/secret·기준연도·행정구역 필요",
+      "docs": "https://sgis.kostat.go.kr/developer/html/openApi/api/intro.html",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "sec": {
+      "enabled": false,
+      "tier": 1,
+      "module": "sec",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "명시적 CIK 및 조직/연락처 User-Agent 필요",
+      "docs": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "gleif": {
+      "enabled": false,
+      "tier": 1,
+      "module": "gleif",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "명시적 LEI가 있는 회사에 사용",
+      "docs": "https://www.gleif.org/en/lei-data/gleif-api",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "bigvalue": {
+      "enabled": false,
+      "tier": 2,
+      "module": "bigvalue",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "계정·상품별 query 설정 필요; 무키 호출은 카탈로그만 반환",
+      "docs": "https://datamarket.bigvalue.ai/reference",
+      "options": {},
+      "paid_upgrade": "유료/계약 상품에 따른 범위·호출량; B2B 매출정보는 별도 계약 확인"
+    },
+    "similarweb": {
+      "enabled": false,
+      "tier": 2,
+      "module": "similarweb",
+      "authority": "secondary",
+      "credential": "SIMILARWEB_API_KEY",
+      "paid": true,
+      "disabled_reason": "API 구독·키 필요",
+      "docs": "https://developers.similarweb.com/reference/visits",
+      "options": {},
+      "paid_upgrade": "웹 트래픽 시계열·유입·경쟁 데이터 접근. 작은 사이트 결측 해소는 보장되지 않음"
+    },
+    "firecrawl": {
+      "enabled": false,
+      "tier": 2,
+      "module": "firecrawl",
+      "authority": "primary",
+      "credential": null,
+      "paid": true,
+      "disabled_reason": "홈페이지는 크롤 서비스를 우선 사용; 이 항목은 별도 CLI 조회용",
+      "docs": "https://docs.firecrawl.dev/api-reference/endpoint/scrape",
+      "options": {},
+      "paid_upgrade": "크레딧·동시성·수집량; 공개 원문 자체의 최신성을 높이는 것은 아님"
+    },
+    "exa": {
+      "enabled": false,
+      "tier": 2,
+      "module": "exa",
+      "authority": "secondary",
+      "credential": "EXA_API_KEY",
+      "paid": true,
+      "disabled_reason": "계정·키 필요",
+      "docs": "https://exa.ai/docs/reference/search",
+      "options": {},
+      "paid_upgrade": "검색량·본문 확보 범위 확대; 한국 기업 매칭 품질은 비교 실험 필요"
+    },
+    "tavily": {
+      "enabled": false,
+      "tier": 2,
+      "module": "tavily",
+      "authority": "secondary",
+      "credential": "TAVILY_API_KEY",
+      "paid": true,
+      "disabled_reason": "계정·키 필요",
+      "docs": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
+      "options": {},
+      "paid_upgrade": "검색/추출 크레딧과 범위 확대"
+    },
+    "apify": {
+      "enabled": false,
+      "tier": 2,
+      "module": "apify",
+      "authority": "secondary",
+      "credential": "APIFY_API_TOKEN",
+      "paid": true,
+      "disabled_reason": "기존 dataset_id 설정 필요; 이 커넥터는 Actor 실행 없이 결과를 읽음",
+      "docs": "https://docs.apify.com/api/v2/dataset-items-get",
+      "options": {},
+      "paid_upgrade": "수집 Actor·저장/컴퓨팅 자원 확대; Actor별 비용 별도"
+    },
+    "parallel": {
+      "enabled": false,
+      "tier": 2,
+      "module": "parallel",
+      "authority": "secondary",
+      "credential": "PARALLEL_API_KEY",
+      "paid": true,
+      "disabled_reason": "계정·키 필요",
+      "docs": "https://docs.parallel.ai/api-reference/search/search",
+      "options": {},
+      "paid_upgrade": "리서치 모드·할당량 선택; 검색 발췌는 원문 검증 필요"
+    },
+    "hrdk": {
+      "enabled": false,
+      "tier": 2,
+      "module": "hrdk",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "기업에 맞는 tool·arguments 설정 후 사용; 미설정 시 도구 목록만 반환",
+      "docs": "https://openapi.hrdkorea.or.kr/mcp.html",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "nps_csv": {
+      "enabled": false,
+      "tier": 1,
+      "module": "nps_csv",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "국민연금 월간 원본 CSV 경로·열 매핑·사업장 주소 필요",
+      "docs": "https://www.data.go.kr/data/15083277/fileData.do",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "g2b_members": {
+      "enabled": false,
+      "tier": 1,
+      "module": "file_import",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "공동수급 내역 export·필드 매핑 필요",
+      "docs": "https://www.data.go.kr/data/15159123/fileData.do",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "g2b_deliveries": {
+      "enabled": false,
+      "tier": 1,
+      "module": "file_import",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "납품요구 export·필드 매핑 필요",
+      "docs": "https://www.data.go.kr/data/15053481/fileData.do",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "g2b_sanctions": {
+      "enabled": false,
+      "tier": 1,
+      "module": "file_import",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "제재 조회 export·필드 매핑 필요",
+      "docs": "https://www.data.go.kr/data/15129466/openapi.do",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "ftc": {
+      "enabled": false,
+      "tier": 1,
+      "module": "file_import",
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "기업집단 export·필드 매핑 필요",
+      "docs": "https://www.data.go.kr/data/15091894/openapi.do",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "factory": {
+      "enabled": false,
+      "tier": 2,
+      "module": "file_import",
+      "authority": "secondary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "개별 기업과 연결 가능한 공장 export·필드 매핑 필요",
+      "docs": "https://www.data.go.kr/data/15085508/fileData.do",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "ktnet": {
+      "enabled": false,
+      "tier": 2,
+      "module": "file_import",
+      "authority": "secondary",
+      "credential": null,
+      "paid": true,
+      "disabled_reason": "이용계약·허용된 export·사업자번호 필드 매핑 필요",
+      "docs": "https://tradedata.utradehub.or.kr/assets/guide/ApiGuide_ver.2.2.pdf",
+      "options": {},
+      "paid_upgrade": "동의 기반 상세 무역정보·기간/범위 확대"
+    },
+    "nice_info": {
+      "enabled": false,
+      "tier": 1,
+      "module": "file_import",
+      "authority": "primary",
+      "credential": null,
+      "paid": true,
+      "disabled_reason": "계약된 export·필드 매핑 필요; 미공개 HTTP API 구현 없음",
+      "docs": "https://www.niceinfo.co.kr/business/KISLINE.nice",
+      "options": {},
+      "paid_upgrade": "비상장 재무·종업원·기업관계 커버리지"
+    },
+    "nice_dnb": {
+      "enabled": false,
+      "tier": 1,
+      "module": "file_import",
+      "authority": "primary",
+      "credential": null,
+      "paid": true,
+      "disabled_reason": "계약된 export·필드 매핑 필요; 상품별 API 명세 미확보",
+      "docs": "https://openapi.nicednb.com/",
+      "options": {},
+      "paid_upgrade": "국내외 기업개요·재무·신용정보"
+    },
+    "kodata": {
+      "enabled": false,
+      "tier": 1,
+      "module": "file_import",
+      "authority": "primary",
+      "credential": null,
+      "paid": true,
+      "disabled_reason": "계약된 DB export·필드 매핑 필요",
+      "docs": "https://www.kodata.co.kr/si/SICCS03R0.do",
+      "options": {},
+      "paid_upgrade": "비상장·중소기업 데이터 커버리지"
+    },
+    "bigvalue_b2b": {
+      "enabled": false,
+      "tier": 2,
+      "module": "file_import",
+      "authority": "secondary",
+      "credential": null,
+      "paid": true,
+      "disabled_reason": "기업/매출 상품 계약·export·매핑 필요",
+      "docs": "https://bigvalue.ai/industry/b2b-crm",
+      "options": {},
+      "paid_upgrade": "기업·매출·공간 결합 데이터"
+    },
+    "mobileindex_usage": {
+      "enabled": false,
+      "tier": 3,
+      "module": "file_import",
+      "authority": "secondary",
+      "credential": null,
+      "paid": true,
+      "disabled_reason": "허용된 export 필요; 계정/MCP 키 발급·호출 계약 확인 전",
+      "docs": "https://www.mobileindex.com/home/mcp",
+      "options": {},
+      "paid_upgrade": "무료 과거 1~2년 구간에서 최신 사용량 데이터로 확대"
+    },
+    "mobileindex_consumption": {
+      "enabled": false,
+      "tier": 2,
+      "module": "file_import",
+      "authority": "secondary",
+      "credential": null,
+      "paid": true,
+      "disabled_reason": "소비 데이터 계약·허용된 export·매핑 필요",
+      "docs": "https://www.mobileindex.com/home/api",
+      "options": {},
+      "paid_upgrade": "기업별 결제·객단가·재구매 지표"
+    },
+    "ntis": {
+      "enabled": false,
+      "tier": 3,
+      "module": null,
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "상업적 활용이 허용된 제공 계약·API/파일 명세 미확보",
+      "docs": "https://www.ntis.go.kr/",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "deepsearch": {
+      "enabled": false,
+      "tier": 3,
+      "module": null,
+      "authority": "primary",
+      "credential": null,
+      "paid": false,
+      "disabled_reason": "현행 계약·API 명세 미확보; 동명 해외 서비스와 구분",
+      "docs": "https://www.deepsearch.com/",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "dart_company": {
+      "enabled": false,
+      "tier": 1,
+      "module": "dart_company",
+      "authority": "primary",
+      "credential": "API_K_DART",
+      "paid": false,
+      "disabled_reason": "Exact dartCorpCode and full bizNo required; opt in to reviewed collection",
+      "docs": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019002",
+      "options": {},
+      "paid_upgrade": ""
+    },
+    "dart_financial": {
+      "enabled": false,
+      "tier": 1,
+      "module": "dart_financial",
+      "authority": "primary",
+      "credential": "API_K_DART",
+      "paid": false,
+      "disabled_reason": "Exact dartCorpCode and full bizNo required; opt in to reviewed collection",
+      "docs": "https://opendart.fss.or.kr/guide/main.do?apiGrpCd=DS003",
+      "options": {
+        "fs_div": "CFS"
+      },
+      "paid_upgrade": ""
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "digest",
+  "version": "2.0.0",
+  "description": "Source-grounded quarterly company reports from public evidence: every claim carries a verified quotation, and reports that fail the checks are withheld.",
+  "author": {
+    "name": "thuygom",
+    "url": "https://github.com/thuygom"
+  },
+  "homepage": "https://github.com/thuygom/digest",
+  "repository": "https://github.com/thuygom/digest",
+  "license": "MIT",
+  "keywords": ["company research", "b2b", "company report", "source grounding", "data governance", "due diligence"]
+}

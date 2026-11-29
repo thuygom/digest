@@ -1,0 +1,24 @@
+{
+  "name": "digest",
+  "owner": {
+    "name": "thuygom",
+    "url": "https://github.com/thuygom"
+  },
+  "metadata": {
+    "description": "Marketplace hosting the Digest company-report plugin."
+  },
+  "plugins": [
+    {
+      "name": "digest",
+      "description": "Source-grounded quarterly company reports from public evidence: every claim carries a verified quotation, and reports that fail the checks are withheld.",
+      "version": "2.0.0",
+      "author": {
+        "name": "thuygom",
+        "url": "https://github.com/thuygom"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/thuygom/digest"
+    }
+  ]
+}

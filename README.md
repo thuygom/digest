@@ -8,6 +8,15 @@ Digest pairs with [Forage](https://github.com/thuygom/forage), which gathers evi
 
 The workflow is informed by source analysis of [FinRpt](https://github.com/jinsong8/FinRpt). This is a separate implementation, not a redistribution of its code, trained models or dataset.
 
+> [!IMPORTANT]
+> **Digest is meant to be used under data governance.**
+>
+> [last30days](https://github.com/mvanhorn/last30days-skill) is an excellent research skill that gathers the last 30 days of a topic from many communities. [Forage](https://github.com/thuygom/forage) and Digest carry that idea into company research (B2B).
+>
+> Run a collection tool carelessly on a company network and **the company IP gets blocked and the accounts used for collection get suspended.** The damage does not stop with the person who ran it. Everyone behind that IP loses access, and a suspended account is hard to get back.
+>
+> Digest therefore connects only to public addresses, spaces its requests, rests a host that refuses it, records where every claim came from and withholds a report that fails its checks. Those controls have limits. They are listed under [Data governance and risks](#data-governance-and-risks).
+
 ## Quick start
 
 Requires Git, Python 3.11+ for the setup script, and Docker Compose.
@@ -55,7 +64,7 @@ Actual generation calls OpenAI and may incur charges. Without a key, the service
 5. Build the optional insight page: diagrams drawn from the evidence, a reading of recent changes, and similar companies.
 6. Store company/year/quarter results, original evidence, document hashes and prior report versions. Completed reports are reused for one month without another model call, and a regeneration reuses the collector results already gathered.
 
-PDF handling uses public `pypdf` and `pdfplumber` packages, retaining physical page numbers and table coordinates. Image-only documents are marked as needing OCR; no OCR service is bundled. Browser requests use the same robots-aware, IP-pinned fetcher as static collection. No CAPTCHA or login bypass is provided.
+PDF handling uses public `pypdf` and `pdfplumber` packages, retaining physical page numbers and table coordinates. Image-only documents are marked as needing OCR; no OCR service is bundled. Browser requests go through the same IP-pinned fetcher as static collection. The fetcher can check robots.txt, but the collection paths currently call it with that check off (see [Data governance and risks](#data-governance-and-risks)). No CAPTCHA or login bypass is provided.
 
 ## API and publication
 
@@ -66,6 +75,43 @@ PDF handling uses public `pypdf` and `pdfplumber` packages, retaining physical p
 POST routes require the token from `.secrets/api_token` as a Bearer token. [API examples](docs/api.md) load it from disk without embedding it in source. There is one trusted service owner; the token grants access to all account partitions.
 
 **HTML publication is disabled by default.** Set `DIGEST_PUBLIC_BASE_URL` to your intended origin and recreate the app to enable it. Published report HTML and its logo can then be read without a token; source evidence, private JSON and credentials are not exposed by the file route. Use HTTPS and a reverse proxy for remote access. See [operations](docs/operations.md).
+
+## Data governance and risks
+
+What the code does by default:
+
+| Concern | Default behaviour | Code |
+| --- | --- | --- |
+| Where requests go | Only public addresses. Private and reserved IPs and URLs with credentials are rejected, redirects are rechecked, and each request is pinned to the validated address. | `digest/sources.py` |
+| Request rate | At least 2 seconds between requests to one origin, or the site's Crawl-delay once its robots.txt has been read. | `digest/sources.py` |
+| A site that refuses | After HTTP 403, 429 or 503 the origin is not requested again for the rest of that collection. | `digest/sources.py` |
+| Provenance | Every claim carries a quotation checked against the stored source text. Numbers, periods and source identity are validated. Documents are kept with their SHA-256. | `digest/quality.py`, `digest/documents.py` |
+| Publication | Off by default. A report that fails the checks is withheld. | `digest/report.py` |
+| Model calls | Requests ask OpenAI not to store them, and account identifiers are not sent. | `digest/report.py` |
+| Repeat work | A completed company and quarter is reused for one month, so the same sites are not collected again. | `digest/storage.py` |
+| Secrets | Generated per installation into `.secrets/`, never printed, never in tracked files. The app binds to localhost and the database has no host port. | `scripts/setup.py`, `compose.yaml` |
+
+What remains your responsibility:
+
+| Item | State | Risk |
+| --- | --- | --- |
+| robots.txt | The fetcher implements the check (`robots=True`), but the website, sitemap, logo and document paths call it with the check off. | Digest may request paths a site operator has disallowed. Confirm that the target's terms permit collection, or turn the check on in `OfficialWeb.fetch` before you point it at sites you do not know. |
+| Crawl service (`DIGEST_CRAWLER_URL`) | Off by default. | Pages are sent to the service with `respect_robots: false`. A blocked or empty page falls through to the next engine: `ego_lite`, then Firecrawl when that connector is on, otherwise the service's local chain and `playwright_stealth`. With Forage this inherits [Forage's risks](https://github.com/thuygom/forage#위험과-책임-있는-사용), including an **IP block** when a site detects the browser. |
+| OpenAI | Needed for analysis and writing. | Company details and collected public text are sent to OpenAI and are billed. Check your organization's rules for external model use. |
+| Public-data connectors | `website`, `dart`, `dart_staff`, `fsc_outline`, `fsc_finance`, `nps`, `nps_branches` and `nts` are on and run only when their key is present. Paid and third-party connectors are off. | Each source has its own terms, quota and key. A key that exceeds its quota or breaks the terms can be **suspended**. |
+| Published HTML | Unauthenticated once you set `DIGEST_PUBLIC_BASE_URL`. | Claims and quotations about a real company become public. The checks confirm that a quotation exists, not that the claim is true. Have a person review before publishing. |
+| API JSON | Authenticated. | It contains internal paths and account identifiers. Do not publish it as is. |
+
+## Claude skill
+
+Like [last30days](https://github.com/mvanhorn/last30days-skill), Digest ships a skill so an agent can use it directly. The skill tells the agent to stay inside the defaults above ([skills/digest/SKILL.md](skills/digest/SKILL.md)).
+
+```text
+/plugin marketplace add thuygom/digest
+/plugin install digest@digest
+```
+
+Then `/digest Example Company 2025 Q3` has the agent write the request, run the report and read back the claims with their quotations. Without the plugin system, copy `skills/digest/` into `~/.claude/skills/` and set `DIGEST_HOME` to this repository. Evidence gathering beyond official pages belongs to the [Forage skill](https://github.com/thuygom/forage/tree/main/skills/forage).
 
 ## Local development and tests
 
@@ -79,6 +125,21 @@ python3 -m venv .venv
 The lockfile includes the browser extra. For a smaller installation, `pip install -e .` omits Playwright; static HTML/PDF collection still works. To enable local JS rendering, install `.[browser]` and run `python -m playwright install chromium` (Linux may also need `--with-deps`). Configure your own PostgreSQL DSN and initialize it with `scripts/sql/schema.sql` before starting the native server; the CLI calls that running server. [Configuration details](docs/operations.md) cover native paths and secrets.
 
 The tests use synthetic data and mocked paid APIs. The Docker verification additionally exercises a real PostgreSQL instance, PDF extraction and local Chromium. Linux x86-64 is the verified deployment target; other OS/architectures have not been tested on hardware. Native batch locking uses POSIX `fcntl`; use Docker on Windows.
+
+## Acknowledgements
+
+Digest stands on the work of others. Thank you to the people who built these.
+
+| Project | Role in Digest |
+| --- | --- |
+| [FinRpt](https://github.com/jinsong8/FinRpt) | The collect, analyse by domain, then synthesise structure was learned from reading this project. No source, weights or dataset are included. See [attribution](docs/architecture.md). |
+| [last30days](https://github.com/mvanhorn/last30days-skill) (Matt Van Horn, MIT) | The idea of packaging research as an agent skill. No code is taken from it. |
+| [Forage](https://github.com/thuygom/forage) | The companion collector for JS pages, article and logo caches. |
+| [pypdf](https://github.com/py-pdf/pypdf), [pdfplumber](https://github.com/jsvine/pdfplumber) | PDF pages, text and table coordinates. |
+| [Playwright](https://github.com/microsoft/playwright) | Local rendering of JS pages. |
+| [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL 1.1) | The report typeface, bundled as `digest/assets/pretendard.woff2` with [its license](digest/assets/OFL.txt). |
+| [TOON](https://github.com/toon-format/toon) | The stored payload format. |
+| OpenDART and the public-data portals listed in [connector/README.md](connector/README.md) | The filings and statistics the reports cite. |
 
 ## License
 
